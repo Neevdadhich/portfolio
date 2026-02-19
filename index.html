@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Apex Global — Professional Services & Strategy</title>
+<meta name="description" content="Apex Global delivers world-class strategy, digital transformation, and advisory services across 40+ countries."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:220 20% 7%;--fg:210 20% 92%;
+  --card:220 18% 10%;--card-fg:210 20% 92%;
+  --primary:40 75% 55%;--primary-fg:220 20% 7%;
+  --secondary:220 16% 14%;--secondary-fg:210 20% 85%;
+  --muted:220 14% 16%;--muted-fg:215 15% 55%;
+  --border:220 14% 18%;
+  --gold:40 75% 55%;--gold-light:40 85% 70%;--gold-dark:40 65% 40%;
+  --radius:0.5rem;
+}
+html{scroll-behavior:smooth}
+body{background:hsl(var(--bg));color:hsl(var(--fg));font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1400px;margin:0 auto;padding:0 1.5rem}
+.section-padding{padding:5rem 1.5rem}
+@media(min-width:768px){.section-padding{padding:5rem 3rem}}
+@media(min-width:1024px){.section-padding{padding:7rem 5rem}}
+
+/* Utility */
+.text-gradient-gold{background:linear-gradient(135deg,hsl(var(--gold-light)),hsl(var(--gold)),hsl(var(--gold-dark)));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bg-gradient-gold{background:linear-gradient(135deg,hsl(var(--gold)),hsl(var(--gold-dark)))}
+.glass-card{background:hsl(var(--card)/0.6);backdrop-filter:blur(24px);border:1px solid hsl(var(--border)/0.5)}
+.gold-glow{box-shadow:0 0 40px -10px hsl(var(--gold)/0.3)}
+.text-muted{color:hsl(var(--muted-fg))}
+.text-primary{color:hsl(var(--primary))}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0) translateX(-50%)}50%{transform:translateY(-8px) translateX(-50%)}}
+.animate-fade-up{animation:fadeUp .7s ease-out forwards;opacity:0}
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:50;transition:all .5s;padding:1.25rem 0}
+.navbar.scrolled{background:hsl(var(--bg)/0.9);backdrop-filter:blur(24px);border-bottom:1px solid hsl(var(--border)/0.5);padding:.75rem 0}
+.navbar .inner{display:flex;align-items:center;justify-content:space-between}
+.navbar .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:.875rem;font-weight:500;color:hsl(var(--muted-fg));transition:color .3s}
+.nav-links a:hover{color:hsl(var(--fg))}
+.nav-cta{background:linear-gradient(135deg,hsl(var(--gold)),hsl(var(--gold-dark)));color:hsl(var(--primary-fg));padding:.625rem 1.25rem;border-radius:var(--radius);font-size:.875rem;font-weight:600;border:none;cursor:pointer}
+.mobile-toggle{display:none;background:none;border:none;color:hsl(var(--fg));cursor:pointer;font-size:1.5rem}
+.mobile-menu{display:none;background:hsl(var(--bg)/0.95);backdrop-filter:blur(24px);border-top:1px solid hsl(var(--border)/0.5);padding:1.5rem;position:absolute;top:100%;left:0;right:0}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:.5rem 0;color:hsl(var(--muted-fg));font-size:1rem}
+@media(max-width:767px){.nav-links{display:none}.mobile-toggle{display:block}}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.55) contrast(1.1);
+z-index:1
+}
+.hero-bg .overlay1{position:absolute;inset:0;background:hsl(var(--bg)/0.6);z-index:2}
+.hero-bg .overlay2{position:absolute;inset:0;background:linear-gradient(to top,hsl(var(--bg)),hsl(var(--bg)/0.3),transparent); z-index:3}
+.hero-content{position:relative;z-index:10;text-align:center;max-width:56rem;margin:0 auto;padding:0 1.5rem}
+.hero-content .subtitle{font-size:.875rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:hsl(var(--primary));margin-bottom:1.5rem}
+.hero-content h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:700;line-height:1.05;margin-bottom:2rem}
+.hero-content .desc{font-size:1.125rem;color:hsl(var(--muted-fg));max-width:42rem;margin:0 auto 3rem;line-height:1.7}
+.hero-btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem}
+.hero-btns .btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2rem;border-radius:var(--radius);font-weight:600;font-size:1rem;border:none;cursor:pointer}
+.hero-btns .btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 2rem;border-radius:var(--radius);font-weight:600;font-size:1rem;border:1px solid hsl(var(--border));background:transparent;color:hsl(var(--fg));cursor:pointer;transition:background .3s}
+.hero-btns .btn-outline:hover{background:hsl(var(--secondary))}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:hsl(var(--muted-fg));animation:bounce 2s infinite;font-size:1.75rem}
+
+/* ===== ABOUT ===== */
+.about{background:linear-gradient(180deg,hsl(var(--bg)),hsl(var(--card)))}
+.about-grid{display:grid;gap:4rem;align-items:center}
+@media(min-width:1024px){.about-grid{grid-template-columns:1fr 1fr}}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.about-stat{text-align:center;padding:1.5rem;border-radius:var(--radius)}
+.about-stat .val{font-family:'Playfair Display',serif;font-size:1.875rem;font-weight:700;margin-bottom:.25rem}
+.about-stat .lbl{font-size:.875rem;color:hsl(var(--muted-fg))}
+
+/* ===== SERVICES ===== */
+.services-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.services-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.services-grid{grid-template-columns:1fr 1fr 1fr}}
+.service-card{padding:2rem;border-radius:var(--radius);height:100%;transition:all .5s}
+.service-card:hover{border-color:hsl(var(--primary)/0.4);transform:translateY(-4px)}
+.service-card .icon-wrap{width:3rem;height:3rem;border-radius:var(--radius);background:hsl(var(--primary)/0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:hsl(var(--primary))}
+.service-card h3{font-size:1.25rem;font-weight:600;margin-bottom:.75rem}
+.service-card p{font-size:.875rem;color:hsl(var(--muted-fg));line-height:1.7}
+
+/* ===== STATS ===== */
+.stats-section{background:hsl(var(--secondary)/0.3);border-top:1px solid hsl(var(--border)/0.5);border-bottom:1px solid hsl(var(--border)/0.5)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+@media(min-width:1024px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-item{text-align:center}
+.stat-item .number{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,3.5rem);font-weight:700;margin-bottom:.5rem}
+.stat-item .label{color:hsl(var(--muted-fg));font-size:.75rem;text-transform:uppercase;letter-spacing:.15em}
+
+/* ===== PORTFOLIO ===== */
+.portfolio-grid{display:grid;gap:1.5rem}
+@media(min-width:768px){.portfolio-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.portfolio-grid{grid-template-columns:1fr 1fr 1fr}}
+.portfolio-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:1px solid hsl(var(--border)/0.3)}
+.portfolio-card .card-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;background:linear-gradient(to top,hsl(var(--bg)/0.8),transparent);opacity:.8;transition:opacity .5s}
+.portfolio-card:hover .card-overlay{opacity:1}
+.portfolio-card .cat{font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:hsl(var(--primary));margin-bottom:.5rem}
+.portfolio-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600}
+.portfolio-card .hover-border{position:absolute;inset:0;border:2px solid transparent;border-radius:var(--radius);transition:border-color .5s}
+.portfolio-card:hover .hover-border{border-color:hsl(var(--primary)/0.2)}
+
+/* ===== TESTIMONIALS ===== */
+.testimonial-photo{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:0 auto 1.5rem auto;
+  border:3px solid hsl(var(--primary));
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.testimonials{background:hsl(var(--secondary)/0.2)}
+.testimonial-card{border-radius:.75rem;padding:2rem;text-align:center;position:relative}
+@media(min-width:768px){.testimonial-card{padding:3rem}}
+.testimonial-card .quote-icon{color:hsl(var(--primary)/0.2);font-size:2.5rem;margin-bottom:1.5rem}
+.testimonial-card blockquote{font-family:'Playfair Display',serif;font-size:clamp(1.125rem,2.5vw,1.5rem);line-height:1.6;margin-bottom:2rem;color:hsl(var(--fg)/0.9);min-height:80px}
+.testimonial-card .author{font-weight:600}
+.testimonial-card .role{font-size:.875rem;color:hsl(var(--muted-fg))}
+.test-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:2rem}
+.test-nav button{background:none;border:1px solid hsl(var(--border));border-radius:50%;width:2.5rem;height:2.5rem;color:hsl(var(--muted-fg));cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;font-size:1.25rem}
+.test-nav button:hover{border-color:hsl(var(--primary)/0.5);color:hsl(var(--fg))}
+.dots{display:flex;gap:.5rem}
+.dots button{width:.5rem;height:.5rem;border-radius:9999px;border:none;cursor:pointer;transition:all .3s;background:hsl(var(--muted-fg)/0.3)}
+.dots button.active{background:hsl(var(--primary));width:1.5rem}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;gap:4rem}
+@media(min-width:1024px){.contact-grid{grid-template-columns:1fr 1fr}}
+.contact-info .info-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.contact-info .info-icon{width:2.75rem;height:2.75rem;border-radius:var(--radius);background:hsl(var(--primary)/0.1);display:flex;align-items:center;justify-content:center;color:hsl(var(--primary))}
+.contact-info .info-label{font-size:.875rem;color:hsl(var(--muted-fg))}
+.contact-info .info-value{font-weight:500}
+.contact-form{border-radius:.75rem;padding:2rem;display:flex;flex-direction:column;gap:1.25rem}
+.contact-form label{display:block;font-size:.875rem;font-weight:500;margin-bottom:.5rem}
+.contact-form input,.contact-form textarea{width:100%;background:hsl(var(--secondary)/0.5);border:1px solid hsl(var(--border));border-radius:var(--radius);padding:.75rem 1rem;color:hsl(var(--fg));font-family:'DM Sans',sans-serif;font-size:.9375rem;outline:none;transition:all .3s}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:hsl(var(--muted-fg)/0.5)}
+.contact-form input:focus,.contact-form textarea:focus{box-shadow:0 0 0 2px hsl(var(--primary)/0.5)}
+.contact-form textarea{resize:none}
+.contact-form .submit-btn{width:100%;padding:.875rem;border-radius:var(--radius);font-weight:600;font-size:1rem;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:opacity .3s}
+.contact-form .submit-btn:hover{opacity:.9}
+.contact-form .submit-btn:disabled{opacity:.6}
+
+/* ===== FOOTER ===== */
+.footer{border-top:1px solid hsl(var(--border)/0.5);background:hsl(var(--card)/0.3)}
+.footer-inner{padding:3rem 0}
+.footer-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:768px){.footer-grid{grid-template-columns:1fr 1fr 1fr}}
+.footer-nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+@media(min-width:768px){.footer-nav{justify-content:center}}
+.footer-nav a{font-size:.875rem;color:hsl(var(--muted-fg));transition:color .3s}
+.footer-nav a:hover{color:hsl(var(--fg))}
+.social-links{display:flex;gap:1rem}
+@media(min-width:768px){.social-links{justify-content:flex-end}}
+.social-links a{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid hsl(var(--border));display:flex;align-items:center;justify-content:center;color:hsl(var(--muted-fg));transition:all .3s}
+.social-links a:hover{color:hsl(var(--primary));border-color:hsl(var(--primary)/0.5)}
+.footer-bottom{border-top:1px solid hsl(var(--border)/0.5);margin-top:2.5rem;padding-top:2rem;text-align:center;font-size:.875rem;color:hsl(var(--muted-fg))}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:1rem 1.5rem;z-index:100;animation:fadeUp .4s ease-out;max-width:20rem}
+.toast.destructive{border-color:hsl(0 84% 60%)}
+.toast .toast-title{font-weight:600;font-size:.9375rem}
+.toast .toast-desc{font-size:.8125rem;color:hsl(var(--muted-fg));margin-top:.25rem}
+
+/* Section headers */
+.section-subtitle{font-size:.875rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:hsl(var(--primary));margin-bottom:1rem}
+.section-title{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:1rem}
+.section-desc{font-size:1.125rem;color:hsl(var(--muted-fg));max-width:42rem;margin:0 auto}
+.text-center{text-align:center}
+.mb-16{margin-bottom:4rem}
+.mb-14{margin-bottom:3.5rem}
+
+/* SVG Icons inline */
+svg{display:inline-block;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container inner">
+    <a href="#" class="logo"><span class="text-gradient-gold">Apex</span>Global</a>
+    <div class="nav-links">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#stats">Results</a>
+      <a href="#portfolio">Portfolio</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get Started</a>
+    </div>
+    <button class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMobile()">About</a><a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#stats" onclick="closeMobile()">Results</a><a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+    <a href="#testimonials" onclick="closeMobile()">Testimonials</a><a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="#contact" onclick="closeMobile()" class="nav-cta" style="display:inline-block;text-align:center;margin-top:.5rem">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="hero-corporate.jpg" class="hero-image" alt="Corporate business team"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,hsl(220 20% 12%),hsl(220 18% 8%),hsl(var(--bg)))"></div>
+    <div class="overlay1"></div>
+    <div class="overlay2"></div>
+  </div>
+  <div class="hero-content">
+    <p class="subtitle animate-fade-up" style="animation-delay:.2s">Global Professional Services</p>
+    <h1 class="animate-fade-up" style="animation-delay:.4s">Driving <span class="text-gradient-gold">Excellence</span><br>Across Borders</h1>
+    <p class="desc animate-fade-up" style="animation-delay:.6s">We partner with the world's leading organizations to transform ambition into measurable impact — delivering strategy, innovation, and operational excellence at scale.</p>
+    <div class="hero-btns animate-fade-up" style="animation-delay:.8s">
+      <a href="#contact" class="btn-primary bg-gradient-gold gold-glow" style="color:hsl(var(--primary-fg))">Start a Conversation →</a>
+      <a href="#about" class="btn-outline">Discover Our Story</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">⌄</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-padding about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="animate-on-scroll">
+        <p class="section-subtitle">About Us</p>
+        <h2 class="section-title">A Legacy of <span class="text-gradient-gold">Global Impact</span></h2>
+        <p style="color:hsl(var(--muted-fg));font-size:1.125rem;line-height:1.7;margin-bottom:1.5rem">For over two decades, Apex Global has been at the forefront of professional services — advising Fortune 500 companies, governments, and institutions across six continents.</p>
+        <p style="color:hsl(var(--muted-fg));line-height:1.7">Our multidisciplinary teams combine deep industry expertise with cutting-edge technology to solve the most complex challenges. From strategic advisory to digital transformation, we deliver outcomes that matter.</p>
+      </div>
+      <div class="animate-on-scroll" style="transition-delay:.2s">
+        <div class="about-stats">
+          <div class="about-stat glass-card"><p class="val text-gradient-gold">40+</p><p class="lbl">Countries</p></div>
+          <div class="about-stat glass-card"><p class="val text-gradient-gold">8,500+</p><p class="lbl">Professionals</p></div>
+          <div class="about-stat glass-card"><p class="val text-gradient-gold">25+</p><p class="lbl">Industries Served</p></div>
+          <div class="about-stat glass-card"><p class="val text-gradient-gold">22</p><p class="lbl">Years of Excellence</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-padding">
+  <div class="container">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="section-subtitle">What We Do</p>
+      <h2 class="section-title">Our <span class="text-gradient-gold">Services</span></h2>
+      <p class="section-desc">Comprehensive solutions tailored to the unique challenges of modern enterprises.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass-card animate-on-scroll">
+        <div class="icon-wrap">💼</div>
+        <h3>Strategic Advisory</h3>
+        <p>Board-level counsel on M&A, growth strategy, and organizational transformation to drive sustainable competitive advantage.</p>
+      </div>
+      <div class="service-card glass-card animate-on-scroll" style="transition-delay:.1s">
+        <div class="icon-wrap">📊</div>
+        <h3>Financial Consulting</h3>
+        <p>Risk management, capital optimization, and financial restructuring services for complex global markets.</p>
+      </div>
+      <div class="service-card glass-card animate-on-scroll" style="transition-delay:.2s">
+        <div class="icon-wrap">🌍</div>
+        <h3>Digital Transformation</h3>
+        <p>End-to-end technology modernization — from cloud migration to AI-powered operations and data analytics.</p>
+      </div>
+      <div class="service-card glass-card animate-on-scroll" style="transition-delay:.3s">
+        <div class="icon-wrap">🛡️</div>
+        <h3>Risk & Compliance</h3>
+        <p>Regulatory advisory, cybersecurity frameworks, and enterprise risk management across jurisdictions.</p>
+      </div>
+      <div class="service-card glass-card animate-on-scroll" style="transition-delay:.4s">
+        <div class="icon-wrap">💡</div>
+        <h3>Innovation Labs</h3>
+        <p>Rapid prototyping and innovation sprints that turn emerging technologies into scalable business solutions.</p>
+      </div>
+      <div class="service-card glass-card animate-on-scroll" style="transition-delay:.5s">
+        <div class="icon-wrap">👥</div>
+        <h3>Talent & Culture</h3>
+        <p>Leadership development, workforce planning, and culture transformation for high-performance organizations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="section-padding stats-section">
+  <div class="container">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="section-subtitle">By The Numbers</p>
+      <h2 class="section-title">Proven <span class="text-gradient-gold">Results</span></h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item animate-on-scroll"><p class="number text-gradient-gold" data-target="500" data-suffix="+">0+</p><p class="label">Projects Delivered</p></div>
+      <div class="stat-item animate-on-scroll" style="transition-delay:.15s"><p class="number text-gradient-gold" data-target="98" data-suffix="%">0%</p><p class="label">Client Retention</p></div>
+      <div class="stat-item animate-on-scroll" style="transition-delay:.3s"><p class="number text-gradient-gold" data-target="4.2" data-suffix="B" data-prefix="$" data-float="true">$0B</p><p class="label">Revenue Generated</p></div>
+      <div class="stat-item animate-on-scroll" style="transition-delay:.45s"><p class="number text-gradient-gold" data-target="40" data-suffix="+">0+</p><p class="label">Global Offices</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section-padding">
+  <div class="container">
+    <div class="text-center mb-16 animate-on-scroll">
+      <p class="section-subtitle">Case Studies</p>
+      <h2 class="section-title">Featured <span class="text-gradient-gold">Work</span></h2>
+      <p class="section-desc">A selection of transformative engagements across industries and geographies.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card animate-on-scroll" style="background:linear-gradient(rgba(0, 0, 0, 0.55) , rgba(0, 0, 0, 0.75)) , url('banking.jpg');
+background-size:cover;
+background-position: center;
+">
+        <div class="card-overlay"><p class="cat">Financial Services</p><h3>Global Banking Overhaul</h3></div><div class="hover-border"></div>
+      </div>
+      <div class="portfolio-card animate-on-scroll" style="background:linear-gradient(rgba(0, 0, 0, 0.55) , rgba(0, 0, 0, 0.75)) , url('smartcity.jpg');
+background-size:cover;
+background-position: center;
+transition-delay:.1s">
+        <div class="card-overlay"><p class="cat">Government & Public</p><h3>Smart City Infrastructure</h3></div><div class="hover-border"></div>
+      </div>
+      <div class="portfolio-card animate-on-scroll" style="background:linear-gradient(rgba(0, 0, 0, 0.55) , rgba(0, 0, 0, 0.75)) , url('healthcare.jpg');
+background-size:cover;
+background-position: center;
+transition-delay:.2s">
+        <div class="card-overlay"><p class="cat">Technology</p><h3>Healthcare AI Platform</h3></div><div class="hover-border"></div>
+      </div>
+      <div class="portfolio-card animate-on-scroll" style="background:linear-gradient(rgba(0, 0, 0, 0.55) , rgba(0, 0, 0, 0.75)) , url('commerce.jpg');
+background-size:cover;
+background-position: center;
+transition-delay:3s">
+        <div class="card-overlay"><p class="cat">Manufacturing</p><h3>Supply Chain Resilience</h3></div><div class="hover-border"></div>
+      </div>
+      <div class="portfolio-card animate-on-scroll" style="background:linear-gradient(rgba(0, 0, 0, 0.55) , rgba(0, 0, 0, 0.75)) , url('sustainability.jpg');
+background-size:cover;
+background-position: center;
+transition-delay:.4s">
+        <div class="card-overlay"><p class="cat">Sustainability</p><h3>ESG Reporting Framework</h3></div><div class="hover-border"></div>
+      </div>
+      <div class="portfolio-card animate-on-scroll" style="background:linear-gradient(rgba(0, 0, 0, 0.55) , rgba(0, 0, 0, 0.75)) , url('manufacturing.jpg');
+background-size:cover;
+background-position: center;
+transition-delay:.5s">
+        <div class="card-overlay"><p class="cat">Retail</p><h3>Digital Commerce Scale-Up</h3></div><div class="hover-border"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-padding testimonials">
+  <div class="container" style="max-width:56rem">
+    <div class="text-center mb-14 animate-on-scroll">
+      <p class="section-subtitle">Testimonials</p>
+      <h2 class="section-title">Client <span class="text-gradient-gold">Voices</span></h2>
+    </div>
+    <div class="animate-on-scroll">
+      <div class="testimonial-card glass-card">
+        <div class="quote-icon">&#10077;</div>
+        <img id="test-photo" src="client1.jpg" class="testimonial-photo" alt="Client portrait"/>
+        <blockquote id="test-quote">"Apex Global transformed our operations across 12 markets in         under 18 months. Their strategic rigor and execution discipline are unmatched."</blockquote>
+       <div class="quote-icon">&#10078;</div>
+        <p class="author" id="test-author">Catherine Moore</p>
+        <p class="role" id="test-role">CEO, Northbridge Financial Group</p>
+        <div class="test-nav">
+          <button onclick="changeTestimonial(-1)" aria-label="Previous">‹</button>
+          <div class="dots" id="test-dots"></div>
+          <button onclick="changeTestimonial(1)" aria-label="Next">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-padding">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="animate-on-scroll">
+        <p class="section-subtitle">Get In Touch</p>
+        <h2 class="section-title">Let's Build <span class="text-gradient-gold">Together</span></h2>
+        <p style="color:hsl(var(--muted-fg));font-size:1.125rem;line-height:1.7;margin-bottom:2.5rem">Whether you're navigating disruption or seizing new opportunities, our team is ready to help you chart the path forward.</p>
+        <div class="contact-info">
+          <div class="info-item"><div class="info-icon">✉</div><div><p class="info-label">Email</p><p class="info-value">contact@apexglobal.com</p></div></div>
+          <div class="info-item"><div class="info-icon">📍</div><div><p class="info-label">Headquarters</p><p class="info-value">200 Park Avenue, New York, NY 10166</p></div></div>
+        </div>
+      </div>
+      <div class="animate-on-scroll" style="transition-delay:.2s">
+        <form class="contact-form glass-card" id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div><label for="name">Full Name</label><input id="name" type="text" maxlength="100" placeholder="John Smith" required/></div>
+          <div><label for="email">Business Email</label><input id="email" type="email" maxlength="255" placeholder="john@company.com" required/></div>
+          <div><label for="message">Message</label><textarea id="message" rows="5" maxlength="1000" placeholder="Tell us about your challenge..." required></textarea></div>
+          <button type="submit" class="submit-btn bg-gradient-gold" style="color:hsl(var(--primary-fg))">✈ Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="logo" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700"><span class="text-gradient-gold">Apex</span>Global</a>
+          <p style="color:hsl(var(--muted-fg));font-size:.875rem;margin-top:.75rem;max-width:20rem">Transforming organizations through strategy, technology, and talent — across 40+ countries.</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">📷</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© <span id="year"></span> Apex Global. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" class="toast" style="display:none"><p class="toast-title" id="toastTitle"></p><p class="toast-desc" id="toastDesc"></p></div>
+
+<script>
+// Year
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// Scroll animations
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:0.15});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+
+// Count-up stats
+const statsObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseFloat(el.dataset.target);
+      const suffix=el.dataset.suffix||'';
+      const prefix=el.dataset.prefix||'';
+      const isFloat=el.dataset.float==='true';
+      const duration=2000;const start=performance.now();
+      function animate(now){
+        const p=Math.min((now-start)/duration,1);
+        const eased=1-Math.pow(1-p,3);
+        const val=isFloat?(eased*target).toFixed(1):Math.floor(eased*target);
+        el.textContent=prefix+val+suffix;
+        if(p<1)requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+      statsObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.stat-item .number').forEach(el=>statsObserver.observe(el));
+
+// Testimonials
+const testimonials=[
+  {quote:"Apex Global transformed our operations across 12 markets in under 18 months. Their strategic rigor and execution discipline are unmatched.",name:"Catherine Moore",title:"CEO, Northbridge Financial Group" , photo :"client1.jpg"},
+  {quote:"The digital transformation roadmap they delivered became the blueprint for our entire enterprise. We saw 40% efficiency gains in the first year.",name:"James Chen",title:"CTO, Pacific Dynamics", photo :"client2.jpg"},
+  {quote:"Their risk and compliance team helped us navigate one of the most complex regulatory environments in our history — seamlessly.",name:"Dr. Elena Vasquez",title:"General Counsel, Meridian Health Systems", photo :"client3.jpg"}
+];
+let currentTest=0;
+const dotsEl=document.getElementById('test-dots');
+testimonials.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{currentTest=i;renderTest()};dotsEl.appendChild(b)});
+function renderTest(){
+  document.getElementById('test-quote').textContent='"'+testimonials[currentTest].quote+'"';
+  document.getElementById('test-author').textContent=testimonials[currentTest].name;
+  document.getElementById('test-role').textContent=testimonials[currentTest].title;
+  document.getElementById('test-photo').src=testimonials[currentTest].photo;
+  dotsEl.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===currentTest));
+}
+function changeTestimonial(dir){currentTest=(currentTest+dir+testimonials.length)%testimonials.length;renderTest()}
+renderTest();
+
+// Contact form
+function showToast(title,desc,isError){
+  const t=document.getElementById('toast');
+  t.className='toast'+(isError?' destructive':'');
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastDesc').textContent=desc||'';
+  t.style.display='block';
+  setTimeout(()=>{t.style.display='none'},3500);
+}
+function handleContactSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn');
+  btn.disabled=true;btn.textContent='Sending...';
+  setTimeout(()=>{
+    btn.disabled=false;btn.innerHTML='✈ Send Message';
+    e.target.reset();
+    showToast("Message sent!","We'll get back to you within 24 hours.");
+  },1200);
+}
+</script>
+</body>
+</html>
